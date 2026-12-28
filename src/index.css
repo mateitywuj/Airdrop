@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #09090b;
+  --color-surface: #111114;
+  --color-elevated: #17171c;
+  --color-gold: #d4af37;
+  --color-gold-soft: #e6c968;
+  --color-gold-deep: #8f6c1b;
+  --color-emerald-brand: #10b981;
+  --color-ink: #f4f4f5;
+  --color-muted: #a1a1aa;
+}
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #09090b;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.08), transparent 65%);
+    color: #f4f4f5;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #d4af37;
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.3);
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Layered obsidian glass panel with top metallic specular edge */
+.ward-glass {
+  background: linear-gradient(160deg, rgba(22, 22, 28, 0.84) 0%, rgba(12, 12, 16, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 200, 0.08),
+    0 24px 64px -32px rgba(0, 0, 0, 0.92);
+}
+
+.ward-obsidian-card {
+  background: linear-gradient(165deg, rgba(24, 24, 30, 0.94) 0%, rgba(15, 15, 19, 0.96) 55%, rgba(11, 11, 14, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 200, 0.06),
+    0 18px 46px -26px rgba(0, 0, 0, 0.9);
+}
+
+/* Realistic brushed champagne-gold typographic foil */
+.ward-gradient-text {
+  background: linear-gradient(120deg, #fffdf5 0%, #f5e2a4 38%, #d4af37 72%, #b58c24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tactile brushed-gold metallic button with traveling reflection sweep */
+.ward-gold-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f3dc92 0%, #d4af37 46%, #aa8321 100%);
+  color: #09090b;
+  box-shadow:
+    0 14px 36px -12px rgba(212, 175, 55, 0.55),
+    inset 0 1px 0 rgba(255, 249, 224, 0.65),
+    inset 0 -1px 0 rgba(102, 74, 14, 0.45);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease, box-shadow 220ms ease;
+}
+
+.ward-gold-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 252, 232, 0.55) 50%, transparent 100%);
+  transform: translateX(-180%) skewX(-22deg);
+  pointer-events: none;
+  animation: ward-gold-sweep 6.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ward-gold-btn:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 18px 42px -12px rgba(212, 175, 55, 0.68),
+    inset 0 1px 0 rgba(255, 250, 228, 0.8),
+    inset 0 -1px 0 rgba(102, 74, 14, 0.5);
+}
+
+.ward-gold-btn:active {
+  transform: scale(0.982);
+}
+
+/* Occasional diagonal specular gold reflection sweep for metallic showcase surfaces */
+.ward-gold-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.ward-gold-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 36%;
+  background: linear-gradient(105deg, transparent 0%, rgba(230, 201, 104, 0.12) 50%, transparent 100%);
+  transform: translateX(-220%) skewX(-22deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: ward-gold-sweep 9.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Architectural section divider hairline */
+.ward-section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 20%, rgba(212, 175, 55, 0.35) 50%, rgba(255, 255, 255, 0.08) 80%, transparent 100%);
+}
+
+/* Subtle dark obsidian scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #443a1f;
+}
+
+@keyframes ward-gold-sweep {
+  0%,
+  72% {
+    transform: translateX(-200%) skewX(-22deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  96% {
+    transform: translateX(360%) skewX(-22deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(380%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ward-scan-sweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1100%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-sweep {
+  animation: ward-scan-sweep 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ward-shimmer-rail {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.animate-shimmer-rail {
+  animation: ward-shimmer-rail 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes ward-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-float-slow {
+  animation: ward-float-slow 6.4s ease-in-out infinite;
+}
+
+@keyframes ward-cinema-breath {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.animate-cinema-breath {
+  animation: ward-cinema-breath 22s ease-in-out infinite;
+}
+
+@keyframes ward-ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.07);
+    opacity: 0.52;
+  }
+}
+
+.animate-ambient-drift {
+  animation: ward-ambient-drift 19s ease-in-out infinite;
+}
+
+@keyframes ward-mote-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(18px, -190px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-mote-rise {
+  animation: ward-mote-rise var(--mote-duration, 14s) linear infinite;
+  animation-delay: var(--mote-delay, 0s);
+}
+
+@keyframes ward-skeleton {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-skeleton {
+  background: linear-gradient(90deg, #111114 25%, #1f1b13 50%, #111114 75%);
+  background-size: 200% 100%;
+  animation: ward-skeleton 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep,
+  .animate-shimmer-rail,
+  .animate-float-slow,
+  .animate-cinema-breath,
+  .animate-ambient-drift,
+  .animate-mote-rise,
+  .animate-skeleton,
+  .ward-gold-btn::after,
+  .ward-gold-sweep::before {
+    animation: none;
+  }
+  .animate-scan-sweep {
+    opacity: 0;
+  }
+}

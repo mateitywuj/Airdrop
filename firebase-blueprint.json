@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Publicly browsable curated Web3 airdrop campaign listed on WARD.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "ticker": { "type": "string" },
+        "category": { "type": "string", "enum": ["DeFi", "Gaming", "Infrastructure", "Layer 2", "Testnet", "NFT", "Security", "Social"] },
+        "chainId": { "type": "string", "enum": ["base", "ethereum", "arbitrum"] },
+        "status": { "type": "string", "enum": ["ongoing", "upcoming", "claim_live", "potential", "ended"] },
+        "rewardType": { "type": "string", "enum": ["Token", "Points", "NFT", "Stablecoin"] },
+        "verified": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "isFlagship": { "type": "boolean" },
+        "addedDaysAgo": { "type": "number" },
+        "shortDescription": { "type": "string" },
+        "overview": { "type": "string" },
+        "rewardSummary": { "type": "string" },
+        "deadlineLabel": { "type": "string" },
+        "officialUrl": { "type": "string" },
+        "socialLabel": { "type": "string" },
+        "verificationNote": { "type": "string" },
+        "securityGrade": { "type": "string", "enum": ["Verified", "Reviewed", "Monitor"] },
+        "imageUrl": { "type": "string" },
+        "participantsLabel": { "type": "string" },
+        "eligibility": { "type": "string" },
+        "tasks": { "type": "array" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "name", "ticker", "category", "chainId", "status", "rewardType", "verified", "featured", "shortDescription", "overview", "rewardSummary", "deadlineLabel", "officialUrl", "securityGrade", "imageUrl", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Upcoming snapshot, deadline, claim live, or announcement date on the Airdrop Calendar.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "campaignId": { "type": "string" },
+        "title": { "type": "string" },
+        "projectName": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "type": { "type": "string", "enum": ["deadline", "snapshot", "claim_live", "announcement"] },
+        "chainId": { "type": "string", "enum": ["base", "ethereum", "arbitrum"] },
+        "summary": { "type": "string" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["id", "campaignId", "title", "projectName", "dateIso", "type", "chainId", "summary", "updatedAt"]
+    },
+    "CampaignReport": {
+      "title": "CampaignReport",
+      "description": "User-submitted moderation report flagging suspicious links or outdated campaign details.",
+      "type": "object",
+      "properties": {
+        "campaignId": { "type": "string" },
+        "campaignName": { "type": "string" },
+        "reporterUid": { "type": "string" },
+        "reporterEmail": { "type": "string" },
+        "reason": { "type": "string", "enum": ["Phishing / Scam link", "Outdated deadline", "Broken task link", "Inaccurate reward info", "Other"] },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["campaignId", "campaignName", "reporterUid", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and dashboard preferences stored strictly under the owner's UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "linkedWallet": { "type": "string" },
+        "preferredChain": { "type": "string", "enum": ["base", "ethereum", "arbitrum"] },
+        "emailAlerts": { "type": "boolean" },
+        "activeTierId": { "type": "string" },
+        "hasJoinedSeason": { "type": "boolean" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["uid", "displayName", "updatedAt"]
+    },
+    "SavedCampaign": {
+      "title": "SavedCampaign",
+      "description": "Campaign bookmarked to a user's personal watchlist.",
+      "type": "object",
+      "properties": {
+        "campaignId": { "type": "string" },
+        "savedAt": { "type": "timestamp" }
+      },
+      "required": ["campaignId", "savedAt"]
+    },
+    "CampaignProgress": {
+      "title": "CampaignProgress",
+      "description": "User participation status and completed checklist task IDs for a campaign.",
+      "type": "object",
+      "properties": {
+        "campaignId": { "type": "string" },
+        "participating": { "type": "boolean" },
+        "completedTaskIds": { "type": "array" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["campaignId", "participating", "completedTaskIds", "updatedAt"]
+    },
+    "ClaimReceiptRecord": {
+      "title": "ClaimReceiptRecord",
+      "description": "Immutable claim receipt recorded under a signed-in user's history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "milestoneId": { "type": "string" },
+        "title": { "type": "string" },
+        "walletAddress": { "type": "string" },
+        "tokensClaimed": { "type": "number" },
+        "chainId": { "type": "string", "enum": ["base", "ethereum", "arbitrum"] },
+        "txHash": { "type": "string" },
+        "claimedAt": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["id", "milestoneId", "title", "walletAddress", "tokensClaimed", "chainId", "txHash", "claimedAt", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription email address; write-only for visitors and readable only by admins.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "subscribedAt": { "type": "timestamp" }
+      },
+      "required": ["email", "subscribedAt"]
+    }
+  },
+  "firestore": {
+    "/campaigns/{campaignId}": { "schema": "Campaign", "description": "Curated airdrop campaigns (public read, admin write)." },
+    "/calendarEvents/{eventId}": { "schema": "CalendarEvent", "description": "Airdrop calendar milestones (public read, admin write)." },
+    "/reports/{reportId}": { "schema": "CampaignReport", "description": "Campaign moderation reports (signed-in create, owner/admin read, admin update/delete)." },
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private user account profile and preferences." },
+    "/users/{userId}/saved/{campaignId}": { "schema": "SavedCampaign", "description": "User watchlist bookmarks." },
+    "/users/{userId}/progress/{campaignId}": { "schema": "CampaignProgress", "description": "User campaign task progress." },
+    "/users/{userId}/claims/{claimId}": { "schema": "ClaimReceiptRecord", "description": "Immutable user claim history." },
+    "/newsletterSubscribers/{subscriberId}": { "schema": "NewsletterSubscriber", "description": "Public newsletter sign-ups, admin-only reads." },
+    "/admins/{adminUid}": { "schema": "AdminMarker", "description": "Explicit admin UID registry (read self/admin, write admin)." }
+  }
+}
